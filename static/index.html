@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Генератор отмазок Pro™</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <main class="container">
+      <header class="hero">
+        <p class="badge">AI-powered · только для шуток</p>
+        <h1>Генератор отмазок <span>Pro™</span></h1>
+        <p class="subtitle">
+          Выбери ситуацию — получи убедительную отмазку с рейтингом правдоподобности.
+        </p>
+      </header>
+
+      <section class="card form-card">
+        <label class="label" for="situation">Ситуация</label>
+        <select id="situation" class="select"></select>
+
+        <label class="label" for="context">Детали (необязательно)</label>
+        <input
+          id="context"
+          class="input"
+          type="text"
+          maxlength="300"
+          placeholder="Например: пробки на Садовом, босс в плохом настроении"
+        />
+
+        <button id="generate" class="btn btn-primary" type="button">
+          Сгенерировать отмазку
+        </button>
+      </section>
+
+      <section id="result" class="card result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <h2>Твоя отмазка</h2>
+          <div class="score-wrap">
+            <span class="score-label">Правдоподобность</span>
+            <div class="score-bar">
+              <div id="score-fill" class="score-fill"></div>
+            </div>
+            <span id="score-value" class="score-value">0/10</span>
+          </div>
+        </div>
+        <p id="excuse-text" class="excuse-text"></p>
+        <p id="reason-text" class="reason-text"></p>
+        <button id="copy" class="btn btn-secondary" type="button">
+          Скопировать и отправить боссу
+        </button>
+        <p id="copy-toast" class="toast hidden">Скопировано в буфер обмена</p>
+      </section>
+
+      <p id="error" class="error hidden"></p>
+    </main>
+    <footer class="footer">Сделано с LLM · не используйте в HR без юмора</footer>
+    <script src="/static/js/app.js" type="module"></script>
+  </body>
+</html>
